@@ -25,7 +25,6 @@ def init_db():
         """
     )
 
-    # Seed sample coffee items if the table is empty
     count = conn.execute("SELECT COUNT(*) FROM items").fetchone()[0]
     if count == 0:
         sample_items = [
