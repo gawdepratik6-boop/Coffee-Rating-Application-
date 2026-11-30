@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Voting App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Coffee Rating &amp; Voting App</h1>
+        <p class="subtitle">Click the vote button to support your favorite coffee!</p>
+
+        <div class="item-list">
+            {% for item in items %}
+            <div class="item-card">
+                <div class="item-info">
+                    <h2>{{ item.name }}</h2>
+                    <p>{{ item.description }}</p>
+                </div>
+                <div class="item-actions">
+                    <span class="vote-count">{{ item.votes }} votes</span>
+                    <form action="{{ url_for('vote', item_id=item.id) }}" method="POST">
+                        <button type="submit" class="vote-btn">Vote +1</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
